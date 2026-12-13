@@ -1,6 +1,7 @@
 use std::io;
 use crossterm::{execute, cursor::{Show, MoveToNextLine}, terminal::{Clear, ClearType}};
 use std::io::{stdout, Write};
+use std::path::Path;
 use std::env;
 
 // the modularized components
@@ -33,22 +34,31 @@ fn main() {
 
     let path = path.trim();
 
-    if path.ends_with(".mp4") || path.ends_with(".mov") || path.ends_with(".gif") {
-        println!("Video playback initialized"); // this is allowed because video will wipe the terminal clean
+    let ext = Path::new(path)
+        .extension()
+        .and_then(|s| s.to_str())
+        .map(|s| s.to_lowercase());
 
-        if let Err(e) = video(path){
-            println!("Oops! Something has went wrong. Details here: {}", e)
-        }
-    } 
-    else if path.ends_with(".png") || path.ends_with(".jpg") || path.ends_with(".jpeg") {
-        // println!("Video playback initialized"); won't clutter the terminal with such text.
+    match ext.as_deref() {
+        Some("mp4" | "mov" | "gif" ) => {
+            println!("Video playback initialized"); // this is allowed because video will wipe the terminal clean
 
-        if let Err(e) = image(path){
-            println!("Oops! Something has went wrong. Details here: {}", e)
+            if let Err(e) = video(path){
+                println!("Oops! Something has went wrong. Details here: {}", e)
+            }
         }
-    } 
-    else {
-        println!("something's not right... check the supported formats, path");
+
+        Some("png" | "jpg" | "jpeg" | "tiff" | "bpm" | "ico" | "avif") => {
+            println!("Video playback initialized"); // won't clutter the terminal with such text.
+
+            if let Err(e) = image(path){
+                println!("Oops! Something has went wrong. Details here: {}", e)
+            }
+        }
+
+        _ => { // this underscore handles the edge cases
+            println!("something's not right... check the supported formats, path");
+        }
     }
 }
 
