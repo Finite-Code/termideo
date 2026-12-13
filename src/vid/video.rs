@@ -9,7 +9,6 @@ use crossterm::{execute, cursor::MoveTo};
 use std::io::stdout;
 use std::io::Write;
 use std::{thread, time::Duration};
-use std::time::Instant;
 
 pub fn video(v_path: &str) -> Result<(), Box<dyn std::error::Error>> {
 
@@ -20,14 +19,14 @@ pub fn video(v_path: &str) -> Result<(), Box<dyn std::error::Error>> {
 	let mut mat = Mat::default();
 	let mut remat = Mat::default(); // another container!
 	let mut vid = videoio::VideoCapture::from_file(v_path, videoio::CAP_ANY)?;
-	let mut framebuffer = String::new();
+	let mut _framebuffer = String::new();
 
 	if !vid.is_opened()?{
 		return Err(format!("Couldn't open the file!: {}", v_path).into());
 	}
 
 	let fps = vid.get(videoio::CAP_PROP_FPS)?;
-	let frametime = (1000.0/fps) as u64;
+	let _frametime = (1000.0/fps) as u64;
 
 	let tgt_f_time = Duration::from_millis((1000.0/fps) as u64);
 
@@ -59,7 +58,7 @@ pub fn video(v_path: &str) -> Result<(), Box<dyn std::error::Error>> {
 
     	let mut framebuffer = String::new();
 
-		for y in (0..hgh){ // DON'T stepby(2) anymore cuz imgproc's got it
+		for y in 0..hgh{ // DON'T stepby(2) anymore cuz imgproc's got it
         	for x in 0..wdh{
 
 				let pix = remat.at_2d::<opencv::core::Vec3b>(y, x)?;
