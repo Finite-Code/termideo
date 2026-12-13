@@ -12,13 +12,12 @@ pub fn image(buffer: &str) -> Result<(), Box<dyn std::error::Error>> {
 	let chars: Vec<char> = density.chars().collect();
     let img = ImageReader::open(buffer)?.decode()?;
 
-    let img = ImageReader::open(buffer)?.decode()?;
     let (term_w, term_h) = size()?;
 
     let tgt_h = (term_h - 1) as u32;
     let tgt_w = term_w as u32;
     let reimg = img.resize_exact(tgt_w, tgt_h, image::imageops::FilterType::Lanczos3);
-    let (wdh, hgh) = img.dimensions();
+    let (wdh, hgh) = reimg.dimensions();
 
     execute!(stdout(), Hide, Clear(ClearType::All), MoveTo(0, 0))?;
 
@@ -28,7 +27,7 @@ pub fn image(buffer: &str) -> Result<(), Box<dyn std::error::Error>> {
         let mut row_str = String::new();
 
         for x in 0..wdh{
-            let pix = img.get_pixel(x, y);
+            let pix = reimg.get_pixel(x, y);
 
             let r = pix[0] as f32;
             let g = pix[1] as f32;
