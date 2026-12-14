@@ -3,8 +3,8 @@ use opencv::prelude::*;
 use opencv::imgproc;
 use opencv::core::Size;
 
-use crossterm;
-use crossterm::{execute, cursor::MoveTo};
+// use crossterm;
+// use crossterm::{execute, cursor::MoveTo};
 
 use std::io::stdout;
 use std::io::Write;

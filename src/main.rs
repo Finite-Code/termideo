@@ -56,7 +56,7 @@ fn main() {
     Clear(ClearType::All);
     MoveTo(0,0);
 
-    terminal.clear();
+    let _ = terminal.clear();
 
     match ext.as_deref() {
         Some("mp4" | "mov" | "gif" ) => {

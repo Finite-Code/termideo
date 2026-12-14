@@ -1,7 +1,7 @@
 use image::ImageReader;
 use image::GenericImageView;
 
-use crossterm::{execute, cursor::{Hide, Show, MoveTo}, terminal::{Clear, ClearType, size}};
+// use crossterm::{execute, cursor::{Hide, Show, MoveTo}, terminal::{Clear, ClearType, size}};
 
 use std::io::{stdout, Write};
 
@@ -47,7 +47,7 @@ pub fn image(buffer: &str, terminal: &mut crate::ui::AppTerminal) -> Result<(), 
         framebuffer.push('\n');
     }
 
-    crate::ui::render_frame(terminal, buffer, &framebuffer, "ctrl+C to quit");
+    let _ = crate::ui::render_frame(terminal, buffer, &framebuffer, "ctrl+C to quit");
 
     // print!("{}", framebuffer);
     stdout().flush()?;
