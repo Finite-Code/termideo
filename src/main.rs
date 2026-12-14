@@ -1,5 +1,5 @@
 use std::io;
-use crossterm::{execute, cursor::{Show, MoveToNextLine}, terminal::{Clear, ClearType}};
+use crossterm::{cursor::{MoveToNextLine, Show}, execute, terminal::{Clear, ClearType, EnterAlternateScreen}};
 use std::io::{stdout, Write};
 use std::path::Path;
 use std::env;
@@ -7,8 +7,18 @@ use std::env;
 // the modularized components
 pub mod vid;
 pub mod img;
+pub mod ui;
 use crate::img::image::image;
 use crate::vid::video::video;
+
+// ratatui stuff, hehe
+use ratatui::{
+    style::{Color, Style},
+    layout::{Constraint, Direction, Layout},
+    widgets::{Block, BorderType, Borders, Paragraph},
+    backend::CrosstermBackend,
+    Terminal,
+};
 
 fn main() {
     letme_exit();
@@ -39,11 +49,15 @@ fn main() {
         .and_then(|s| s.to_str())
         .map(|s| s.to_lowercase());
 
+    execute!(stdout(), EnterAlternateScreen).expect("Alt screen failed");
+    let mut terminal = Terminal::new(CrosstermBackend::new(stdout()))
+        .expect("terminal also failed man :(");
+
     match ext.as_deref() {
         Some("mp4" | "mov" | "gif" ) => {
             println!("Video playback initialized"); // this is allowed because video will wipe the terminal clean
 
-            if let Err(e) = video(path){
+            if let Err(e) = video(path, &mut terminal){
                 println!("Oops! Something has went wrong. Details here: {}", e)
             }
         }

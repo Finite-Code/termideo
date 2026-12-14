@@ -10,3 +10,4 @@ image = "0.25.10"
 
 # fix upset macOS!
 opencv = { version = "0.101.1", default-features = false, features = ["videoio", "imgproc", "clang-runtime"] }
+ratatui = "0.30.2"
