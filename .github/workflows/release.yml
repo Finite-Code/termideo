@@ -22,7 +22,7 @@ jobs:
           - os: ubuntu-latest
             bin_path: target/release/termideo
             asset_name: termideo-linux-x86_64
-          - os: windows-latest
+          - os: windows-2022
             bin_path: target/release/termideo.exe
             asset_name: termideo-windows-x86_64.exe
 
