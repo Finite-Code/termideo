@@ -7,8 +7,10 @@ termideo uses ASCII characters to ensure broad compatibility across various term
 
 This project was written by me in Rust. Initially as I planned it to be a Cyberpunk-themed video player that lives in the terminal. It has since turned into a more general purpose media player.
 
+> A small note to myself: Might look into adding color support later, rn it's purely monochrome. Make an issue about it if you want to see color in the future xD
+
 ## Downloads
-<i>The Downloads for the project will be available on the [Releases](https://github.com/Finite-Code/termideo/releases) page very soon. </i> Till then you can build the project from source by following the instructions below.
+<i>The Downloads for the project are available on the [Releases](https://github.com/Finite-Code/termideo/releases) page very soon. </i> You can also build the project from source by following the instructions below.
 
 
 ## Building from Source
@@ -40,3 +42,20 @@ cargo build --release
    cargo run --release
    ```
    > To pass arguements like path to a file or help. Use `cargo run --release -- <whatever arguement>`
+
+## Usage
+```bash
+./termideo <here goes path to any file!>
+```
+
+or simply:
+
+```bash
+./termideo
+```
+
+
+## AI DISCLOSURE
+LLMs were used to:
+- brainstorm the initial loop system since I had no clue how to repeat a frame over and over.
+- fix bugs, 2-3 times. (forgot exact cases but it was related to the video system).
