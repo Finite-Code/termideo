@@ -63,3 +63,4 @@ or simply:
 LLMs were used to:
 - brainstorm the initial loop system since I had no clue how to repeat a frame over and over.
 - fix bugs, 2-3 times. (forgot exact cases but it was related to the video system).
+- to generate release binaries using Github actions for all types of machines. (I only have a mac)
