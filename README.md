@@ -1,6 +1,14 @@
 # termideo
 ASCII Video, now over the terminal with Image Support
 
+<img width="1257" height="842" alt="image" src="https://github.com/user-attachments/assets/8e084122-13d3-4a75-b17f-91bb587f2428" />
+
+
+
+https://github.com/user-attachments/assets/0faf5e77-999d-4874-aba3-37715fbb43a5
+
+
+
 termideo is a terminal-based video player that supports viewing videos in ASCII format. It is different from the the traditional terminal video players that utilize Unicode characters to display frames.
 
 termideo uses ASCII characters to ensure broad compatibility across various terminal clients, specially those that might not support unicode.
