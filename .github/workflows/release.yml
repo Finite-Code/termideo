@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          - os: macos-15
             bin_path: target/release/termideo
             asset_name: termideo-macos-arm64
           - os: ubuntu-latest
@@ -53,6 +53,9 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
 
       - name: Build Release Binary
         run: cargo build --release
