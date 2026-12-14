@@ -55,6 +55,10 @@ or simply:
 ```
 
 
+## Requirements
+- Rust (for building from source)
+- ffmpeg for video decoding. install it for your system using a appropriate guide from the internet. 
+
 ## AI DISCLOSURE
 LLMs were used to:
 - brainstorm the initial loop system since I had no clue how to repeat a frame over and over.
