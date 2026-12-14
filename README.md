@@ -10,7 +10,7 @@ This project was written by me in Rust. Initially as I planned it to be a Cyberp
 > A small note to myself: Might look into adding color support later, rn it's purely monochrome. Make an issue about it if you want to see color in the future xD
 
 ## Downloads
-<i>The Downloads for the project are available on the [Releases](https://github.com/Finite-Code/termideo/releases) page very soon. </i> You can also build the project from source by following the instructions below.
+<i>The Downloads for the project are available on the [Releases](https://github.com/Finite-Code/termideo/releases) page. </i> You can also build the project from source by following the instructions below.
 
 
 ## Building from Source
