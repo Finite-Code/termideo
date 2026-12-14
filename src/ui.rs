@@ -1,6 +1,6 @@
 use ratatui::{
     backend::CrosstermBackend,
-    layout::{Constraint, Direction, Layout},
+    layout::{Constraint, Direction, Layout, Alignment},
     style::{Color, Style},
     widgets::{Block, BorderType, Borders, Paragraph},
     Terminal,
@@ -40,15 +40,17 @@ pub fn render_frame(
                 .border_style(Style::default().fg(Color::Magenta)),
         );
 
-        let viewport = Paragraph::new(framebuffer).block(
-            Block::default()
-                .title(" Playback ")
-                .borders(Borders::ALL)
-                .border_type(BorderType::Rounded)
-                .border_style(Style::default().fg(Color::Cyan)),
-        );
+        let viewport = Paragraph::new(framebuffer)
+            .alignment(Alignment::Center)
+            .block(
+                Block::default()
+                    .title(" Playback ")
+                    .borders(Borders::ALL)
+                    .border_type(BorderType::Rounded)
+                    .border_style(Style::default().fg(Color::Cyan)),
+            );
 
-        let footer = Paragraph::new(status).style(Style::default().fg(Color::DarkGray));
+        let footer: Paragraph<'_> = Paragraph::new(status).style(Style::default().fg(Color::DarkGray));
 
         frame.render_widget(header, chunks[0]);
         frame.render_widget(viewport, chunks[1]);

@@ -14,14 +14,21 @@ pub fn image(buffer: &str, terminal: &mut crate::ui::AppTerminal) -> Result<(), 
 
     let (term_w, term_h) = crate::ui::viewport_size(terminal)?;
 
-    let tgt_h = (term_h - 1) as u32;
-    let tgt_w = term_w as u32;
-    let reimg = img.resize_exact(tgt_w, tgt_h, image::imageops::FilterType::Lanczos3);
+    // let tgt_h = (term_h - 1) as u32;
+    // let tgt_w = term_w as u32;
+
+    let reimg = img.resize(term_w as u32, (term_h * 2) as u32, image::imageops::FilterType::Lanczos3);
     let (wdh, hgh) = reimg.dimensions();
 
     // execute!(stdout(), Hide, Clear(ClearType::All), MoveTo(0, 0))?;
 
     let mut framebuffer = String::new();
+
+    let rendered_rows = hgh/2;
+    let top_pad = (term_h as u32).saturating_sub(rendered_rows)/2;
+    for _ in 0..top_pad{
+        framebuffer.push('\n');
+    }
 
     for y in (0..hgh).step_by(2){
         let mut row_str = String::new();
