@@ -65,7 +65,7 @@ fn main() {
         Some("png" | "jpg" | "jpeg" | "tiff" | "bpm" | "ico" | "avif") => {
             println!("Video playback initialized"); // won't clutter the terminal with such text.
 
-            if let Err(e) = image(path){
+            if let Err(e) = image(path, &mut terminal){
                 println!("Oops! Something has went wrong. Details here: {}", e)
             }
         }

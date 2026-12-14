@@ -5,21 +5,21 @@ use crossterm::{execute, cursor::{Hide, Show, MoveTo}, terminal::{Clear, ClearTy
 
 use std::io::{stdout, Write};
 
-pub fn image(buffer: &str) -> Result<(), Box<dyn std::error::Error>> {
+pub fn image(buffer: &str, terminal: &mut crate::ui::AppTerminal) -> Result<(), Box<dyn std::error::Error>> {
 
     // let buffer = "img/bad.jpg"; don't need this anymore
     let density = " .,:;i1tfLCG08#@";
 	let chars: Vec<char> = density.chars().collect();
     let img = ImageReader::open(buffer)?.decode()?;
 
-    let (term_w, term_h) = size()?;
+    let (term_w, term_h) = crate::ui::viewport_size(terminal)?;
 
     let tgt_h = (term_h - 1) as u32;
     let tgt_w = term_w as u32;
     let reimg = img.resize_exact(tgt_w, tgt_h, image::imageops::FilterType::Lanczos3);
     let (wdh, hgh) = reimg.dimensions();
 
-    execute!(stdout(), Hide, Clear(ClearType::All), MoveTo(0, 0))?;
+    // execute!(stdout(), Hide, Clear(ClearType::All), MoveTo(0, 0))?;
 
     let mut framebuffer = String::new();
 
@@ -47,9 +47,14 @@ pub fn image(buffer: &str) -> Result<(), Box<dyn std::error::Error>> {
         framebuffer.push('\n');
     }
 
-    print!("{}", framebuffer);
-    stdout().flush()?;
-    execute!(stdout(), Show)?;
+    crate::ui::render_frame(terminal, buffer, &framebuffer, "ctrl+C to quit");
 
+    // print!("{}", framebuffer);
+    stdout().flush()?;
+    // execute!(stdout(), Show)?;
+
+    loop{
+        std::thread::sleep(std::time::Duration::from_millis(100)); // small delay to prevent switching context too fast!
+    }
     Ok(())
 }
