@@ -39,13 +39,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libopencv-dev clang libclang-dev
 
-      - name: Install OpenCV (Windows)
+      - name: Install OpenCV & LLVM (Windows)
         if: runner.os == 'Windows'
+        shell: pwsh
         run: |
-          choco install opencv -y
-          echo "OPENCV_LINK_LIBS=opencv_world4100" >> $GITHUB_ENV
-          echo "OPENCV_LINK_PATHS=C:\tools\opencv\build\x64\vc16\lib" >> $GITHUB_ENV
-          echo "OPENCV_INCLUDE_PATHS=C:\tools\opencv\build\include" >> $GITHUB_ENV
+          choco install opencv llvm -y
+          $libFile = Get-ChildItem "C:\tools\opencv\build\x64\vc16\lib\opencv_world*.lib" | Select-Object -First 1
+          $libName = $libFile.BaseName
+          echo "OPENCV_LINK_LIBS=$libName" >> $env:GITHUB_ENV
+          echo "OPENCV_LINK_PATHS=C:\tools\opencv\build\x64\vc16\lib" >> $env:GITHUB_ENV
+          echo "OPENCV_INCLUDE_PATHS=C:\tools\opencv\build\include" >> $env:GITHUB_ENV
+          echo "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
