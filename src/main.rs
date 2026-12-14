@@ -1,5 +1,5 @@
 use std::io;
-use crossterm::{cursor::{MoveToNextLine, Show}, execute, terminal::{Clear, ClearType, EnterAlternateScreen}};
+use crossterm::{cursor::{MoveToNextLine, Show, MoveTo}, execute, terminal::{Clear, ClearType, EnterAlternateScreen}};
 use std::io::{stdout, Write};
 use std::path::Path;
 use std::env;
@@ -52,6 +52,11 @@ fn main() {
     execute!(stdout(), EnterAlternateScreen).expect("Alt screen failed");
     let mut terminal = Terminal::new(CrosstermBackend::new(stdout()))
         .expect("terminal also failed man :(");
+
+    Clear(ClearType::All);
+    MoveTo(0,0);
+
+    terminal.clear();
 
     match ext.as_deref() {
         Some("mp4" | "mov" | "gif" ) => {
